@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roblox Script Hub</title>
+  <style>
+    :root {
+      --bg-dark: #1a0913;
+      --card-bg: rgba(32, 12, 24, 0.88);
+      --card-border: rgba(255, 105, 180, 0.25);
+      --pink-main: #ff5ca8;
+      --pink-light: #ff99cc;
+      --pink-glow: rgba(255, 92, 168, 0.45);
+      --text-muted: #c9a7ba;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #4a1535 0%, #240a1a 45%, #12040c 100%);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Nền trái tim động */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: #ff69b4;
+      opacity: 0.45;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.8);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.55;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Nội dung chính */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 92, 168, 0.14);
+      border: 1px solid rgba(255, 105, 180, 0.45);
+      color: var(--pink-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 0 0 16px rgba(255, 92, 168, 0.2);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--pink-main);
+      box-shadow: 0 0 8px var(--pink-main);
+    }
+
+    h1.title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #ffb3d9 50%, #ff5ca8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 28px;
+      max-width: 340px;
+    }
+
+    /* Card Game */
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(255, 92, 168, 0.12);
+    }
+
+    .card-banner {
+      width: 100%;
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .category-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 92, 168, 0.16);
+      border: 1px solid rgba(255, 105, 180, 0.35);
+      color: var(--pink-light);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .game-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .game-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #ff4da6 0%, #d946ef 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px var(--pink-glow);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Modal Get Script */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 4, 10, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #1f0b17;
+      border: 1px solid rgba(255, 105, 180, 0.35);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(255, 92, 168, 0.2);
+      transform: scale(0.92);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #d8bfd0;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .btn-close:hover {
+      background: rgba(255, 92, 168, 0.25);
+      color: #fff;
+    }
+
+    .script-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .code-box {
+      background: #12060d;
+      border: 1px solid rgba(255, 105, 180, 0.22);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #ffe6f2;
+      word-break: break-all;
+      margin-bottom: 18px;
+      user-select: all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hiệu ứng trái tim hồng nền -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Giao diện chính -->
+  <div class="container">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      ROBLOX SCRIPT HUB
+    </div>
+
+    <h1 class="title">Script Hub</h1>
+    <p class="subtitle">
+      Select a game to get the script — copy with one click, paste into your executor.
+    </p>
+
+    <div class="card">
+      <div class="card-banner">
+        <!-- Đặt file ảnh 2096.png cùng thư mục với file index.html -->
+        <img src="2096.png" alt="Meow Hub Banner" />
+      </div>
+
+      <div class="card-body">
+        <span class="category-pill">ADVENTURE</span>
+        <div class="game-title">Blox Fruits</div>
+        <div class="game-desc">
+          Meow Script • Powerful, clean UI and frequently updated.
+        </div>
+
+        <button class="btn-primary" id="openModalBtn">Get Script</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Modal Get Script -->
+  <div class="modal-overlay" id="scriptModal">
+    <div class="modal-card">
+      <div class="card-banner">
+        <img src="2096.png" alt="Meow Hub Banner" />
+      </div>
+
+      <div class="card-body">
+        <div class="modal-header">
+          <div class="modal-title">🐱 Hub | Blox Fruits</div>
+          <button class="btn-close" id="closeModalBtn" aria-label="Close">×</button>
+        </div>
+
+        <div class="script-label">SCRIPT — COPY & PASTE INTO YOUR EXECUTOR</div>
+        <div class="code-box" id="scriptText">loadstring(game:HttpGet("https://raw.githubusercontent.com/Blox-Fruits-Dev/hub-x/refs/heads/main/loader.lua"))()</div>
+
+        <button class="btn-primary" id="copyBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnText">Copy Script</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tạo hiệu ứng trái tim hồng bay lên
+    const heartsBg = document.getElementById('heartsBg');
+    const heartSymbols = ['❤', '♥', '💖', '💗'];
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 16 + 12) + 'px';
+      heart.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      heart.style.animationDelay = (Math.random() * 2) + 's';
+      heartsBg.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 14000);
+    }
+
+    for (let i = 0; i < 18; i++) {
+      setTimeout(createHeart, i * 400);
+    }
+    setInterval(createHeart, 650);
+
+    // Đóng / mở modal Get Script
+    const modal = document.getElementById('scriptModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.getElementById('closeModalBtn');
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+
+    // Nút Copy Script
+    const copyBtn = document.getElementById('copyBtn');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const scriptText = document.getElementById('scriptText').innerText;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(scriptText);
+      } catch {
+        const temp = document.createElement('textarea');
+        temp.value = scriptText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+      }
+
+      copyBtnText.innerText = 'Copied!';
+      setTimeout(() => {
+        copyBtnText.innerText = 'Copy Script';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
